@@ -131,8 +131,9 @@
 (`OperationView.to_item`): поля `type`, `amount`, `created_at`.
 `month` — строка вида `2026-09`.
 
-Модуль не ходит в базу и не читает окружение: на вход список операций,
-на выход числа. Проверить можно из `app/backend`:
+Сам расчёт обходится без базы. При импорте модуль подключает `wallet.money`,
+а тот загружает настройки из окружения и `.env`. Перед запуском тестов явно
+задайте `export WALLET_ALLOW_DESTRUCTIVE_TESTS=0` в учебном терминале. Проверить можно из `app/backend`:
 
 ```bash
 python3 -c "import sys; sys.path.insert(0,'.'); import wallet.cashback"

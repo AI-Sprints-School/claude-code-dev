@@ -1,12 +1,11 @@
 """Фикстуры тестов бэкенда.
 
-Тесты, которым нужна база, РАЗРУШИТЕЛЬНЫЕ: они пересоздают схему public
-и засевают маленький набор кошельков. Запускать их по рабочей базе нельзя.
-Поэтому нужен явный флаг:
-
-    WALLET_ALLOW_DESTRUCTIVE_TESTS=1 \
-    DATABASE_URL=postgresql+psycopg2://wallet:wallet@localhost:5432/wallet_test \
-    pytest
+Тесты с базой удаляют схемы auth и public, сбрасывают историю операций.
+Фикстура guard проверяет только WALLET_ALLOW_DESTRUCTIVE_TESTS.
+В заданиях курса явно установите 0 до запуска pytest. Значение 1
+допустимо лишь с отдельной одноразовой базой для DATABASE_URL и
+READONLY_DATABASE_URL и новыми временными путями OPERATION_VIEW_PATH
+и CREDENTIALS_OUT. Сам guard адреса и пути не проверяет.
 
 Флаг спрашивает только фикстура `guard`, а её тянут за собой фикстуры базы.
 Тесты, которые базы не касаются, идут без флага и без Postgres.
@@ -30,8 +29,8 @@ TEST_COHORT_SIZE = 3
 def guard() -> None:
     if os.getenv("WALLET_ALLOW_DESTRUCTIVE_TESTS") != "1":
         pytest.skip(
-            "тесты пересоздают базу: выставьте WALLET_ALLOW_DESTRUCTIVE_TESTS=1 "
-            "и DATABASE_URL тестовой базы"
+            "Разрушительные тесты выключены. Условия изоляции базы и файлов "
+            "см. в начале tests/conftest.py и в корневом README.md."
         )
 
 
