@@ -8,3 +8,5 @@ __pycache__/
 
 # рабочие деревья Claude Code
 .claude/worktrees/
+CLAUDE.local.md
+/local-demo.txt
